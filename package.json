@@ -1,0 +1,31 @@
+{
+  "name": "aoc_2026",
+  "version": "1.0.0",
+  "description": "Just a repo for holding my work for Advent of Code 2026",
+  "homepage": "https://github.com/miquelfire/aoc2026#readme",
+  "bugs": {
+    "url": "https://github.com/miquelfire/aoc2026/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miquelfire/aoc2026.git"
+  },
+  "main": "index.ts",
+  "scripts": {
+    "start": "node index.ts",
+    "lint": "eslint .",
+    "lintfix": "eslint . --fix",
+    "createDay": "node createDay.ts"
+  },
+  "author": "Miquel \"Fire\" Burns <miquelfire@gmail.com> (https://miquelfire.red/)",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}
