@@ -9,6 +9,7 @@ export const part1 = async (d: string) => {
 	return +counts[0][0] * +counts[1][0] * +counts[2][0];
 };
 
+// If the runner didn't need different functions for part 1 and 2, I could combine both into one somehow
 export const part2 = async (d: string) => {
 	const data = d.split('\n');
 	const dataCounts = new Map<string, number>();
