@@ -13,7 +13,28 @@ export const part1 = async (d: string) => {
 };
 
 export const part2 = async (d: string) => {
-	const data = d.split('\n');
-	data.splice(0, data.length);
-	return data;
+	const instructions = d.split('');
+	const fieldPattern = ['r', 'v', 'b', 'g', 'y', 'o'];
+	let currentPos = 0;
+	const occur = new Map<string, number>();
+	let distanceTraveled = 0;
+
+	instructions.forEach(instruction => {
+		occur.set(instruction, occur.getOrInsert(instruction, 0) + 1);
+	});
+	fieldPattern.forEach((field, pos) => {
+		const count = occur.get(field);
+		if (count) {
+			if (currentPos != pos) {
+				// moving to a new position
+				distanceTraveled += (6 - (pos - currentPos));
+				distanceTraveled += (count - 1) * 6;
+				currentPos = pos;
+			} else {
+				// Red starting location
+				distanceTraveled += count * 6;
+			}
+		}
+	});
+	return distanceTraveled;
 };
