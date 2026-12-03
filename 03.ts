@@ -45,7 +45,6 @@ export const part2 = async (d: string) => {
 			for (let w = 1; w < maxWidth; w++) {
 				for (let rot = 0; rot < w; rot++) {
 					const corners = [[y, x].join('x')];
-					// TODO: Find other three corners using w and rot
 					corners.push([y + rot, x + w - rot].join('x'));
 					corners.push([y + w - rot, x - rot].join('x'));
 					corners.push([y + w, x + w - rot - rot].join('x'));
