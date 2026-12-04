@@ -42,14 +42,16 @@ export const part2 = async (d: string) => {
 	const maxWidth = data.length;
 	for (let y = 0; y < data.length - 1; y++) {
 		for (let x = 0; x < data[y].length - 1; x++) {
-			for (let w = 1; w < maxWidth; w++) {
-				for (let rot = 0; rot < w; rot++) {
-					const corners = [[y, x].join('x')];
-					corners.push([y + rot, x + w - rot].join('x'));
-					corners.push([y + w - rot, x - rot].join('x'));
-					corners.push([y + w, x + w - rot - rot].join('x'));
-					if (trees.has(corners[0]) && trees.has(corners[1]) && trees.has(corners[2]) && trees.has(corners[3])) {
-						squares++;
+			if (trees.has([y, x].join('x'))) {
+				for (let w = 1; w < maxWidth; w++) {
+					for (let rot = 0; rot < w; rot++) {
+						const corners = [[y, x].join('x')];
+						corners.push([y + rot, x + w - rot].join('x'));
+						corners.push([y + w - rot, x - rot].join('x'));
+						corners.push([y + w, x + w - rot - rot].join('x'));
+						if (trees.has(corners[0]) && trees.has(corners[1]) && trees.has(corners[2]) && trees.has(corners[3])) {
+							squares++;
+						}
 					}
 				}
 			}
