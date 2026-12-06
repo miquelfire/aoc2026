@@ -159,3 +159,11 @@ export function getCombinations<T> (array: T[]): T[][] {
 	}
 	return result;
 }
+
+export function getCombinationsLimit<T>(arr: T[], outputLength: number) {
+	let combos = arr.map((el) => [el]);
+	while (combos[0].length < outputLength) {
+		combos = combos.flatMap((el1) => arr.map((el2) => [...el1, el2]));
+	}
+	return combos;
+}
