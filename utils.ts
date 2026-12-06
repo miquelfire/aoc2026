@@ -18,7 +18,7 @@ export class PriorityQueue<T> {
 		}
 	}
 
-	get(): { node: T; priority: number; } {
+	get(): { node: T; priority: number; } | undefined {
 		return this.values.shift();
 	}
 
@@ -62,7 +62,7 @@ export function bfs(startNode: string, endNode: string, graph: Map<string, strin
  */
 export function ucs(startNode: string, endNode: string, graph: Map<string, { node: string; cost: number; }[]>): false | string[] {
 	const queue: PriorityQueue<string> = new PriorityQueue(); // Needs to be PriorityQueue
-	const came_from: Map<string, string> = new Map();
+	const came_from: Map<string, string|null> = new Map();
 	const cost_so_far: Map<string, number> = new Map();
 
 	queue.put(startNode, 0);
@@ -96,8 +96,8 @@ export function ucs(startNode: string, endNode: string, graph: Map<string, { nod
 	return path;
 }
 
-export function gcd(a: number, b: number) {
-	let t = 0;
+export function gcd(a: number, b: number): number {
+	let t: number;
 	// eslint-disable-next-line @typescript-eslint/no-unused-expressions
 	a < b && (t = b, b = a, a = t); // swap them if a < b
 	t = a % b;
